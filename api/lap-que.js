@@ -921,10 +921,6 @@ function renderCaptureHTML(data) {
                     })()}
                 </div>
             </div>
-            
-            <div class="capture-footer-note">
-                Đây là quẻ Kinh Dịch được gieo bằng phương pháp <span class="highlight">${methodText}</span> theo thông tin bạn cung cấp.
-            </div>
         `;
     }
 }
@@ -1049,9 +1045,8 @@ async function renderHexagramToCanvas(data) {
     const shenshaList = data.shensha || [];
     const shenshaRows = Math.ceil(shenshaList.length / 4);
     const itemH = 36;
-    const shenshaGridH = shenshaRows * (itemH + 8);
-    const totalH = 651 + 12 + 28 + 12 + 14 + shenshaGridH + 20 + 38;
-    const H = Math.ceil(totalH);
+    const gridBottomY = shenshaRows > 0 ? 706 + shenshaRows * (itemH + 8) - 8 : 706;
+    const H = Math.ceil(gridBottomY + 20 + 14);
 
     canvas.width = Math.round(W * SCALE);
     canvas.height = Math.round(H * SCALE);
@@ -1350,14 +1345,6 @@ async function renderHexagramToCanvas(data) {
             ctx.fillText(s, itX + 10, itY + 24);
         }
     });
-
-    // 8. Chân Trang (Footer Note)
-    const footerY = gridStartY + shenshaRows * (itemH + 8) + 24;
-    drawCenteredSpans(ctx, [
-        { text: 'Đây là quẻ Kinh Dịch được gieo bằng phương pháp ', font: 'italic 16px Inter, sans-serif', color: '#444444' },
-        { text: data.methodText, font: 'bold italic 16px Inter, sans-serif', color: '#e60000' },
-        { text: ' theo thông tin bạn cung cấp.', font: 'italic 16px Inter, sans-serif', color: '#444444' }
-    ], W / 2, footerY);
 
     return canvas;
 }
